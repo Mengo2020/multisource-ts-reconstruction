@@ -48,32 +48,32 @@ python run.py    # 依次：下载S2 → 下载S2_mask → 下载L89 → 下载L
 ### 基础用法（逐个脚本，便于分步/重跑）
 ```bash
 # S2 10m/20m
-USE_PROXY=1 python download_s2.py --res 10
-USE_PROXY=1 python download_s2.py --res 20
+USE_PROXY=1 python 下载S2.py --res 10
+USE_PROXY=1 python 下载S2.py --res 20
 
 # S2 云掩膜
-python download_s2_mask.py
+python 下载S2_mask.py
 
 # L8/9 (L15/L30)
-python download_l89.py
+python 下载L89.py
 
 # L8/9 云掩膜 (独立)
-python download_l89_mask.py
+python 下载L89_mask.py
 ```
 
 ### 失败记录与重跑
 ```bash
 # 自动保存失败记录（默认文件名带时间戳）
-python download_s2.py --res all
+python 下载S2.py --res all
 
 # 手动指定失败记录文件
-python download_s2.py --res all --failed-log my_failures.txt --failed-csv my_failures.csv
+python 下载S2.py --res all --failed-log my_failures.txt --failed-csv my_failures.csv
 
 # 只重跑之前失败的日期
-python download_s2.py --retry-failed my_failures.txt
-python download_s2_mask.py --retry-failed my_failures.txt
-python download_l89.py --retry-failed my_failures.txt
-python download_l89_mask.py --retry-failed my_failures.txt
+python 下载S2.py --retry-failed my_failures.txt
+python 下载S2_mask.py --retry-failed my_failures.txt
+python 下载L89.py --retry-failed my_failures.txt
+python 下载L89_mask.py --retry-failed my_failures.txt
 ```
 
 ### 功能说明
@@ -90,7 +90,7 @@ python download_l89_mask.py --retry-failed my_failures.txt
 - 项目 ID：`ee-caiaer810`（GEE 脚本默认值，可用环境变量 `EE_PROJECT_ID` 覆盖）
 - 首次运行需一次性授权：`python -m earthengine authenticate`
 
-### Service Account（无人值守推荐）
+### Service Account
 服务器 / CI / 长周期重跑时可改用 Service Account，避免每次浏览器授权：
 
 1. 在 GCP 控制台创建服务账号，角色给 `Earth Engine Resource Viewer`
@@ -104,11 +104,6 @@ python download_l89_mask.py --retry-failed my_failures.txt
 | getDownloadURL | `--strategy direct`（默认） | 小 AOI，单景 ≤ 32 MB，无 Drive 中转 |
 | Export.toAsset | `--strategy asset` | 大 AOI / 长期 / 可复用中间结果（GEE Asset 250 GB 免费） |
 
-### 切到正式生产（长江口）
-1. 顶层 [project_config.py](../project_config.py) 顶部 `MODE = "prod"`
-2. 调整本目录 [config.py](config.py) 的 `PROD_BBOX_UTM` / `PROD_START_DATE` / `PROD_END_DATE`
-3. L8/9 用 `python download_l89.py --strategy asset`（避开 getDownloadURL 32 MB 限制）
-4. S2 将 `MAX_WORKERS` 从 1 调到 2-4
 
 ### 排错速查
 | 现象 | 原因 / 修法 |
