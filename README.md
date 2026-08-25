@@ -28,7 +28,7 @@ step1_download → step2_preprocess → step3_fusion → step4_intermediate → 
 
 ## 方法简述
 
-- **双源时空融合**：net1 以 Sentinel-2 自身观测重建同源时间序列；net2 基于 diffusion 超分辨网络，把 Landsat 升尺度并融合到与 Sentinel-2 对齐的 10 m 网格，统一输出 SWIR2、SWIR1、近红外、红、绿、蓝六个波段。
+- **双源时空融合**：net1 以 Sentinel-2 自身观测重建同源时间序列；net2 基于扩散（diffusion）超分辨网络，把 Landsat 升尺度并融合到与 Sentinel-2 对齐的 10 m 网格，统一输出 SWIR2、SWIR1、近红外、红、绿、蓝六个波段。
 - **谐波 / 稳健回归重建**：对每个像元的每个波段独立拟合以年周期为基线的谐波模型，用传感器加权与稳健估计（Huber＋Ridge）抑制云的干扰，兼顾预测精度与数值稳定。
 - **潮位约束**：潮间带像元的模型引入 TMD 潮汐模型的逐时潮高，使重建结果更贴合滩面的淹退过程。
 - **薄云移除与观测不规则对抗**：先按 Sun et al.（2024）将薄云观测置为无效；再以 `irregularity = 标准差(观测间隔)/均值(观测间隔)` 衡量观测分布，自适应地在保精度的近似最小二乘与抗过拟合的稳健回归之间切换，避免观测稀疏或不规则造成的伪厚云。
@@ -142,7 +142,7 @@ python cleanup.py --stage 3 --yes     # 真正删除 step3 完成后可删的中
 | 地理配准 | AROSICS 亚像元配准 | Scheffler et al.（2017） |
 | 传感器差异校正 | S2A/L8 BRDF 反射率与 NDVI 差异校正 | Zhang et al.（2018） |
 | 时空融合 net1 | Sentinel-2 自身同源重建 | Wu et al.（2022） |
-| 跨源超分 net2 | Landsat→10 m 超分融合（diffusion） | Saharia et al.（2022） |
+| 跨源超分 net2 | Landsat→10 m 超分融合（扩散模型 diffusion） | Saharia et al.（2022） |
 | 薄云移除 | 像素邻域薄云掩膜扩张，观测置为 NODATA | Sun et al.（2024） |
 | 重建控制器 | 观测不规则触发器（自适应稳健估计） | Zhang et al.（2021） |
 | 潮位建模 | 逐时潮高输入 | Padman & Erofeeva（2005） |
