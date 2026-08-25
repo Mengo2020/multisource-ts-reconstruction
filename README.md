@@ -126,7 +126,7 @@ python cleanup.py --stage 3 --yes     # 真正删除 step3 完成后可删的中
 
 ## 说明
 
-- 模型权重（`net2/config/unet_AD_best/*.pth` 等，约 270 MB）不随代码仓上传；推理前将 `_gen.pth` 放回 `net2/config/unet_AD_best/I915200_E740_gen.pth` 即可（`sr_diffusion_infer_x4.json` 的 `resume_state` 已指向该路径）。
+- 推理所需的模型权重已随仓库上传：`net1/checkpoint/net1_v1/model_300.pth`（net1）与 `net2/config/unet_AD_best/I915200_E740_gen.pth`（net2，`sr_diffusion_infer_x4.json` 的 `resume_state` 已指向该路径）；训练优化器检查点 `net2/config/unet_AD_best/I915200_E740_opt.pth`（约 176 MB）因超出 GitHub 单文件 100 MB 上限未上传，如需完整训练产物请单独获取。
 - 数据默认位于 `<项目根>\data`（可用 `BBB_DATA_ROOT` 指向其他位置），不入仓库。
 - `step5_reconstruct/01_write_data/get_tide_height.m` 为 MATLAB 脚本，需先运行生成 `tide_height_grid.csv`，之后 `04_write_tide.py` 才能写入潮高（潮间带像元重建会用到潮位）。
 

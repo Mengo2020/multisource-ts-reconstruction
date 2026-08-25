@@ -42,38 +42,38 @@ CDSE_PASSWORD=你的 CDSE 密码
 
 ### 一键运行
 ```bash
-python run.py    # 依次：下载S2 → 下载S2_mask → 下载L89 → 下载L89_mask
+python run.py    # 依次：download_s2 → download_s2_mask → download_l89 → download_l89_mask
 ```
 
 ### 基础用法（逐个脚本，便于分步/重跑）
 ```bash
 # S2 10m/20m
-USE_PROXY=1 python 下载S2.py --res 10
-USE_PROXY=1 python 下载S2.py --res 20
+USE_PROXY=1 python download_s2.py --res 10
+USE_PROXY=1 python download_s2.py --res 20
 
 # S2 云掩膜
-python 下载S2_mask.py
+python download_s2_mask.py
 
 # L8/9 (L15/L30)
-python 下载L89.py
+python download_l89.py
 
 # L8/9 云掩膜 (独立)
-python 下载L89_mask.py
+python download_l89_mask.py
 ```
 
 ### 失败记录与重跑
 ```bash
 # 自动保存失败记录（默认文件名带时间戳）
-python 下载S2.py --res all
+python download_s2.py --res all
 
 # 手动指定失败记录文件
-python 下载S2.py --res all --failed-log my_failures.txt --failed-csv my_failures.csv
+python download_s2.py --res all --failed-log my_failures.txt --failed-csv my_failures.csv
 
 # 只重跑之前失败的日期
-python 下载S2.py --retry-failed my_failures.txt
-python 下载S2_mask.py --retry-failed my_failures.txt
-python 下载L89.py --retry-failed my_failures.txt
-python 下载L89_mask.py --retry-failed my_failures.txt
+python download_s2.py --retry-failed my_failures.txt
+python download_s2_mask.py --retry-failed my_failures.txt
+python download_l89.py --retry-failed my_failures.txt
+python download_l89_mask.py --retry-failed my_failures.txt
 ```
 
 ### 功能说明
