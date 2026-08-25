@@ -1,0 +1,40 @@
+# 长江口多源遥感时间序列重建流水线 - Python 依赖
+# 建议 Python 3.10+。安装：pip install -r requirements.txt
+#
+# 说明：
+#   - torch 仅 net1/net2 推理需要；若用 GPU 版请参考 pytorch.org 单独安装
+#   - arosics/scipy 仅 step4 配准需要
+#   - numba 仅 step5 重建加速需要
+#   - MATLAB 部分（get_tide_height.m）不在本文件范围内
+
+# ---- 基础 ----
+numpy
+pandas
+rasterio
+tqdm
+pyproj
+requests
+urllib3
+matplotlib
+
+# ---- 遥感 / 下载 ----
+earthengine-api
+
+# ---- 时空融合（net1/net2 推理） ----
+torch
+torchvision
+tifffile           # net2 读取多波段 TIFF
+Pillow             # net2 数据加载
+einops             # net2 diffusion attention 模块
+thop               # net2 模型 FLOPs 统计
+tensorboardX       # net2 训练/日志（推理可忽略，导入时依赖）
+gdal               # net1 osgeo 读影像；pip 安装失败时需用 conda 装对应的 GDAL
+scikit-image       # net2_preprocess 影像重采样
+
+# ---- 配准 ----
+scipy
+arosics
+
+# ---- 时间序列重建 ----
+zarr
+numba
